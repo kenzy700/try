@@ -1,0 +1,34 @@
+﻿@model User
+<h2>Create new User</h2>
+<form asp-action="Edit" method="post">
+	<div asp-validation-summary="All"></div>
+	<input asp-for="UserId" type="hidden" />
+	<div>
+		<label>Name</label>
+		<input asp-for="Name" />
+		<span asp-validation-for="Name"></span>
+	</div>
+	<div>
+		<label>Email</label>
+		<input asp-for="Email" />
+		<span asp-validation-for="Email"></span>
+	</div>
+	<div>
+		<label>Password</label>
+		<input asp-for="Password" />
+		<span asp-validation-for="Password"></span>
+	</div>
+	<div>
+		<label>Phone</label>
+		<input asp-for="phone" />
+		<span asp-validation-for="phone"></span>
+	</div>
+	<div>
+		<label>Role</label>
+		<select asp-for="role">
+			<option value="Admin">Admin</option>
+			<option value="Customer">Customer</option>
+		</select>
+		<button type="submit" asp-action="Index">submit</button>
+	</div>
+</form>

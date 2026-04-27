@@ -1,0 +1,32 @@
+﻿@model Cantiens.ViewModel.FoodItemVM
+<h2>add new fooditem</h2>
+<form method="post" asp-action="Create">
+	<div asp-validation-summary="All"></div>
+	<div>
+		<label>name</label>
+		<input asp-for="name"/>
+		<span asp-validation-for="name" > </span>
+
+	</div>
+	<div>
+		<label>price</label>
+		<input asp-for="price" />
+		<span asp-validation-for="price"></span>
+	</div>
+	<div>
+		<label>category</label>
+		<input asp-for="category" />
+		<span asp-validation-for="category"></span>
+	</div>
+	<div>
+		<label>users</label>
+	
+		<select asp-for="UserId">
+			@foreach(var i in Model.users)
+			{
+				<option value="@i.UserId">@i.Name</option>
+			}
+		</select>
+	</div>
+	<button type="submit">save</button>
+</form>

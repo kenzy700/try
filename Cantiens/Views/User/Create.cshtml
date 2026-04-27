@@ -1,0 +1,36 @@
+﻿@model Cantiens.Models.User
+<h2>Create new User</h2>
+<form asp-action="Create" method="post">
+	<div asp-validation-summary="All"></div>
+	<div>
+		<label>Name</label>
+		<input asp-for="Name" class="form-control" />
+		<span asp-validation-for="Name"></span>
+	</div>
+	<div>
+		<label>Email</label>
+		<input asp-for="Email" class="form-control" />
+		<span asp-validation-for="Email"></span>
+	</div>
+	<div>
+		<label>Password</label>
+		<input asp-for="Password" class="form-control" />
+		<span asp-validation-for="Password"></span>
+	</div>
+	<div>
+		<label>Phone</label>
+		<input asp-for="phone" class="form-control" />
+		<span asp-validation-for="phone"></span>
+	</div>
+	<div>
+		<label>Role</label>
+		<select asp-for="role" class="form-control">
+			<option value="Admin">Admin</option>
+			<option value="Customer">Customer</option>
+		</select>
+	</div>
+	<div>
+
+		<button type="submit">submit</button>
+	</div>
+</form>

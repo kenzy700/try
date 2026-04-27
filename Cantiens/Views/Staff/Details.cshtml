@@ -1,0 +1,25 @@
+﻿@model Staff
+<input asp-for="StaffId" type="hidden" />
+<table class="table">
+<tr>
+	<th>Name</th>
+	<td>@Model.StaffName</td>
+</tr>
+<tr>
+	<th>JobTitle</th>
+	<td>@Model.JobTitle</td>
+</tr>
+<tr>
+	<th>Phone</th>
+	<td>@Model.Phone</td>
+</tr>
+<tr>
+	<th>Status</th>
+	<td>@Model.Status</td>
+</tr>
+<tr>
+	<th>UserName</th>
+	<td>@Model.user.Name</td>
+</tr>
+<button asp-action="Index" type="submit">submit</button>
+</table>

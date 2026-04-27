@@ -1,0 +1,35 @@
+﻿@model List<User>
+<h2>Users</h2>
+<form method="get" asp-action="Index">
+	<label>Search</label>
+	<input name="name" />
+	<button type="submit">submit</button>
+</form>
+<a asp-action="Create">Create</a>
+<table class="table">
+	<thead>
+		<th>Name</th>
+	<th>Email</th>
+	<th>Password</th>
+	<th>phone</th>
+	<th>role</th>
+	<th>UserId</th>
+		<th>Actions</th>
+	</thead>
+	<tbody>
+		@foreach(var i in Model)
+		{
+			<tr>
+				<td>@i.Name</td>
+				<td>@i.Email</td>
+				<td>@i.Password</td>
+				<td>@i.phone</td>
+				<td>@i.role</td>
+				<td>@i.UserId</td>
+				<td><a asp-action="Edit"asp-route-id="@i.UserId">Edit</a></td>
+				<td><a asp-action="Delete"asp-route-id="@i.UserId">Delete</a></td>
+				<td><a asp-action="Details"asp-route-id="@i.UserId">Details</a></td>
+			</tr>
+		}
+	</tbody>
+</table>

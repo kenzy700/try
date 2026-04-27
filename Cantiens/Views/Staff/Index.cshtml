@@ -1,0 +1,32 @@
+﻿@model List<Staff>
+<h2>Staff</h2>
+<a asp-action="Create">Create</a>
+<table class="table">
+	<thead>
+	<th>StaffName</th>
+	<th>StaffId</th>
+	<th>Status</th>
+	<th>UserId</th>
+	<th>userName</th>
+	<th>Phone</th>
+	<th>JobTitle</th>
+	<th>Actions</th>
+	</thead>
+	<tbody>
+		@foreach (var i in Model)
+		{
+			<tr>
+				<td>@i.StaffName</td>
+				<td>@i.StaffId</td>
+				<td>@i.Status</td>
+				<td>@i.UserId</td>
+				<td>@i.user.Name</td>
+				<td>@i.Phone</td>
+				<td>@i.JobTitle</td>
+				<td><a asp-action="Edit" asp-route-id="@i.StaffId">Edit</a></td>
+				<td><a asp-action="Delete" asp-route-id="@i.StaffId">Delete</a></td>
+				<td><a asp-action="Details" asp-route-id="@i.StaffId">Details</a></td>
+			</tr>
+		}
+	</tbody>
+</table>

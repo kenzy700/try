@@ -1,0 +1,29 @@
+﻿@model List<FoodItem>
+<h2>Food Items</h2>
+<a asp-action="Create">Create new food item</a>
+<table class="table">
+	<thead>
+	<th>FoodItemId</th>
+	<th>name</th>
+	<th>price</th>
+	<th>category</th>
+	<th>username</th>
+	<th>Actions</th>
+	</thead>
+	<tbody>
+		@foreach(var a in Model)
+		{
+			<tr>
+				<td>@a.FoodItemId</td>
+				<td>@a.name</td>
+				<td>@a.price</td>
+				<td>@a.category</td>
+				<td>@a.UserId</td>
+				<td><a asp-action="Edit" asp-route-id="@a.FoodItemId">Edit</a></td>
+				<td><a asp-action="Delete" asp-route-id="@a.FoodItemId">Delete</a></td>
+				<td><a asp-action="Details" asp-route-id="@a.FoodItemId">Details</a></td>
+			
+			</tr>
+		}
+	</tbody>
+</table>

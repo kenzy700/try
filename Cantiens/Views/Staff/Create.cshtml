@@ -1,0 +1,37 @@
+﻿@model Cantiens.ViewModel.StaffVM
+<h2>Add staff</h2>
+<form asp-action="Create" method="post">
+	<div asp-validation-summary="All"></div>
+	<div>
+		<label>Name</label>
+		<input asp-for="StaffName" />
+		<span asp-validation-for="StaffName"></span>
+	</div>
+	<div>
+		<label>JobTitle</label>
+		<input asp-for="JobTitle" />
+		<span asp-validation-for="JobTitle"></span>
+	</div>
+	<div>
+		<label>Phone</label>
+		<input asp-for="Phone" />
+		<span asp-validation-for="Phone"></span>
+	</div>
+	<div>
+		<label>Status</label>
+		<input asp-for="Status" />
+		<span asp-validation-for="Status"></span>
+	</div>
+	<div>
+		<label>User</label>
+		<select asp-for="UserId">
+			@foreach (var i in Model.users)
+			{
+				<option value="@i.UserId">@i.Name</option>
+			}
+		</select>
+	</div>
+	<div>
+		<button type="submit">save</button>
+	</div>
+</form>
